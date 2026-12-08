@@ -27,7 +27,8 @@ final class CertificateStore: ObservableObject {
         guard let arr = items as? [[String: Any]] else { throw ImportError.invalid }
 
         for dict in arr {
-            guard let identity = dict[kSecImportItemIdentity as String] as? SecIdentity else { continue }
+            guard let rawIdentity = dict[kSecImportItemIdentity as String] else { continue }
+            let identity = rawIdentity as! SecIdentity
             var cert: SecCertificate?
             SecIdentityCopyCertificate(identity, &cert)
             guard let c = cert else { continue }
@@ -35,14 +36,8 @@ final class CertificateStore: ObservableObject {
             let subject = (SecCertificateCopySubjectSummary(c) as String?) ?? "Unknown"
             let issuer = ""
 
-            var notBefore: Date?
-            var notAfter: Date?
-            if let vals = SecCertificateCopyValues(c, [kSecOIDX509V1ValidityNotBefore, kSecOIDX509V1ValidityNotAfter] as CFArray, nil) as? [String: Any] {
-                if let nb = vals[kSecOIDX509V1ValidityNotBefore as String] as? [String: Any],
-                   let d = nb[kSecPropertyKeyValue as String] as? Date { notBefore = d }
-                if let na = vals[kSecOIDX509V1ValidityNotAfter as String] as? [String: Any],
-                   let d = na[kSecPropertyKeyValue as String] as? Date { notAfter = d }
-            }
+            let notBefore: Date? = nil
+            let notAfter: Date? = nil
 
             let obj = PFXCertificate(
                 identity: identity,

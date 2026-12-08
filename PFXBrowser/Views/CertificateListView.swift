@@ -45,7 +45,6 @@ struct CertificateListView: View {
                         }
                     }
                     .listStyle(.plain)
-                    .scrollContentBackground(.hidden)
                 }
             }
             .navigationTitle("Vault")

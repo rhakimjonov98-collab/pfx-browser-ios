@@ -127,9 +127,3 @@ enum KeychainStore {
         SecItemDelete(query as CFDictionary)
     }
 }
-```
-
-Wait, `kSecOIDIssuer` maybe not a valid constant? Let me check. Security framework has `kSecOIDIssuer`? Actually constants: `kSecOIDX509V1SubjectName`, etc. There's `kSecOIDIssuer`? Let me not risk it. Use SecCertificateCopySubjectSummary for subject; issuer not critical. Let me simplify issuer to empty to avoid compile errors. Actually let me search memory: SecCertificateCopyValues keys include kSecOIDX509V1ValidityNotBefore. Issuer OID... `kSecOIDIssuer` may not exist. Safer: remove issuer parsing, keep empty. I'll revert issuer to "".
-
-Let me edit.<|end|><|start|> fileList <|constrain|>analysis <|constrain|>xml<|message|><rfl:parameter name="path">
-PFXBrowser/Services/CertificateStore.swift

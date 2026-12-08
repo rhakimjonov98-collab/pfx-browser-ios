@@ -1,4 +1,9 @@
-# PFX Browser (iOS)
+# PFX Browser
+
+- iOS: `PFXBrowser/` (SwiftUI)
+- Android: `android/` (Kotlin + Jetpack Compose)
+
+## iOS
 
 iPhone uchun `.pfx` (PKCS#12) kalitlarini o'qib, ular yordamida mTLS/client-certificate autentifikatsiyasi bilan saytlarga kirish imkonini beruvchi, o'zida brauzeri bor SwiftUI ilovasi.
 
